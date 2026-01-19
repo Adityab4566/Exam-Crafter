@@ -149,10 +149,9 @@ class QuestionGenerator {
             console.log('📝 Messages:', messages);
 
             // Get API key from environment using the correct methods
-            // Use the API key directly from .env file if window.ENV is not available
-            const apiKey = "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";
-            const baseUrl = 'https://openrouter.ai/api/v1';
-            const model = 'mistralai/mistral-7b-instruct';
+            const apiKey = window.ENV?.getApiKey() || import.meta.env.VITE_OPENROUTER_API_KEY;
+            const baseUrl = window.ENV?.getApiBaseUrl() || import.meta.env.VITE_OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
+            const model = window.ENV?.getModel() || import.meta.env.VITE_OPENROUTER_MODEL || 'mistralai/mistral-7b-instruct';
             
             if (!apiKey) {
                 throw new Error('API key not found. Please check your configuration.');
