@@ -1,0 +1,32 @@
+{
+  "name": "exam-crafter-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack AI-powered exam question paper generator with OpenRouter API integration",
+  "main": "backend/server.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "frontend:dev": "cd frontend && vite",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:install": "cd backend && npm install",
+    "frontend:install": "cd frontend && npm install",
+    "install:all": "npm run backend:install && npm run frontend:install",
+    "start": "cd backend && npm start",
+    "build": "cd frontend && npm run build",
+    "preview": "cd frontend && npm run preview"
+  },
+  "keywords": [
+    "exam",
+    "questions",
+    "ai",
+    "education",
+    "openrouter",
+    "pdf",
+    "fullstack",
+    "authentication"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

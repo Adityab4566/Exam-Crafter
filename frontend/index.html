@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Crafter - Create Perfect Question Papers</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Exam Crafter</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="generate.html" class="nav-link">Generate Question Papers</a>
+                <a href="my-papers.html" class="nav-link">My Question Papers</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button class="auth-btn" id="auth-btn">
+                    <i class="fas fa-user"></i>
+                    Login / Signup
+                </button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Create <span class="highlight">Perfect</span> Question Papers
+                        <br>in Minutes
+                    </h1>
+                    <p class="hero-description">
+                        Exam Crafter is your ultimate tool for generating customized question papers. 
+                        Choose from various subjects, difficulty levels, and question types to create 
+                        professional exam papers that meet your exact requirements.
+                    </p>
+                    
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Multiple Question Types</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Customizable Difficulty</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Professional Formatting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <button class="cta-btn primary" id="generate-btn">
+                            <i class="fas fa-plus-circle"></i>
+                            Generate Question Papers
+                        </button>
+                        <button class="cta-btn secondary">
+                            <i class="fas fa-play-circle"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <div class="floating-card card-1">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Question Paper</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Powered</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-download"></i>
+                            <span>Instant Download</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Elements -->
+        <div class="bg-elements">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            <div class="bg-circle circle-3"></div>
+        </div>
+    </main>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How Exam Crafter Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>1. Configure</h3>
+                    <p>Select subject, difficulty level, and question types</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>2. Generate</h3>
+                    <p>Our AI creates a customized question paper</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>3. Download</h3>
+                    <p>Get your professionally formatted exam paper</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Exam Crafter</span>
+                </div>
+                <p>&copy; 2024 Exam Crafter. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modals -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Login Modal -->
+        <div class="modal" id="login-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login to Exam Crafter</h2>
+                    <button class="modal-close" id="login-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="login-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="login-submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Don't have an account? 
+                        <button type="button" class="switch-btn" id="show-signup">
+                            Sign up here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Modal -->
+        <div class="modal" id="signup-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-plus"></i> Join Exam Crafter</h2>
+                    <button class="modal-close" id="signup-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="signup-name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="signup-name-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="signup-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="signup-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-password" 
+                                name="password" 
+                                placeholder="Create a strong password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-requirements">
+                            <small>Password must be at least 8 characters long</small>
+                        </div>
+                        <span class="error-message" id="signup-password-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm-password">
+                            <i class="fas fa-lock"></i>
+                            Confirm Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-confirm-password" 
+                                name="confirmPassword" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-confirm-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="signup-confirm-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="signup-submit">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Already have an account? 
+                        <button type="button" class="switch-btn" id="show-login">
+                            Login here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="enhanced-interactions.js"></script>
+    
+    <script>
+    // Simple fallback for modal
+    document.addEventListener('DOMContentLoaded', () => {
+        const authBtn = document.getElementById('auth-btn');
+        if (authBtn) {
+            authBtn.addEventListener('click', () => {
+                console.log('Auth button clicked');
+                const modalOverlay = document.getElementById('modal-overlay');
+                const loginModal = document.getElementById('login-modal');
+                
+                if (modalOverlay && loginModal) {
+                    modalOverlay.style.display = 'flex';
+                    modalOverlay.classList.add('active');
+                    loginModal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        }
+        
+        // Close modal when clicking X or overlay
+        const closeButtons = document.querySelectorAll('.modal-close');
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalOverlay = document.getElementById('modal-overlay');
+                if (modalOverlay) {
+                    modalOverlay.style.display = 'none';
+                    modalOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

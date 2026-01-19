@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Question Papers - Exam Crafter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Exam Crafter</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="generate.html" class="nav-link">Generate Question Papers</a>
+                <a href="my-papers.html" class="nav-link active">My Question Papers</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button class="auth-btn" id="auth-btn">
+                    <i class="fas fa-user"></i>
+                    Login / Signup
+                </button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- My Papers Section -->
+    <main class="my-papers-section">
+        <div class="container">
+            <div class="papers-header">
+                <h1 class="page-title">
+                    <i class="fas fa-folder-open"></i>
+                    My Question Papers
+                </h1>
+                <p class="page-description">
+                    View and manage all your previously generated question papers. Download, regenerate, or create new ones anytime.
+                </p>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search papers by topic, type, or date...">
+                    </div>
+                    <a href="generate.html" class="create-new-btn">
+                        <i class="fas fa-plus"></i>
+                        Create New Paper
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="type-filter">Filter by Type:</label>
+                    <select id="type-filter" class="filter-select">
+                        <option value="all">All Types</option>
+                        <option value="mcq">MCQ Only</option>
+                        <option value="descriptive">Descriptive Only</option>
+                        <option value="mixed">Mixed</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="difficulty-filter">Filter by Difficulty:</label>
+                    <select id="difficulty-filter" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="mixed">Mixed</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="source-filter">Filter by Source:</label>
+                    <select id="source-filter" class="filter-select">
+                        <option value="all">All Sources</option>
+                        <option value="topic">Topic</option>
+                        <option value="pdf">PDF Upload</option>
+                        <option value="paragraph">Paragraph</option>
+                    </select>
+                </div>
+                
+                <button class="clear-filters-btn" id="clear-filters">
+                    <i class="fas fa-times"></i>
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- Papers Grid -->
+            <div class="papers-container" id="papers-container">
+                <!-- Papers will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3>No Question Papers Found</h3>
+                <p>You haven't generated any question papers yet. Start creating your first one!</p>
+                <a href="generate.html" class="cta-btn primary">
+                    <i class="fas fa-plus-circle"></i>
+                    Generate Your First Paper
+                </a>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section" id="stats-section">
+                <h3><i class="fas fa-chart-bar"></i> Your Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="total-papers">0</span>
+                            <span class="stat-label">Total Papers</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="total-questions">0</span>
+                            <span class="stat-label">Total Questions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="papers-this-month">0</span>
+                            <span class="stat-label">This Month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="total-downloads">0</span>
+                            <span class="stat-label">Downloads</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirm-modal-overlay" style="display: none;">
+        <div class="modal" id="confirm-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="confirm-title">Confirm Action</h2>
+                    <button class="modal-close" id="confirm-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <p id="confirm-message">Are you sure you want to perform this action?</p>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="action-btn secondary" id="confirm-cancel">Cancel</button>
+                    <button class="action-btn primary" id="confirm-action">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modals (same as other pages) -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Login Modal -->
+        <div class="modal" id="login-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login to Exam Crafter</h2>
+                    <button class="modal-close" id="login-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="login-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="login-submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Don't have an account? 
+                        <button type="button" class="switch-btn" id="show-signup">
+                            Sign up here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Modal -->
+        <div class="modal" id="signup-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-plus"></i> Join Exam Crafter</h2>
+                    <button class="modal-close" id="signup-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="signup-name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="signup-name-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="signup-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="signup-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-password" 
+                                name="password" 
+                                placeholder="Create a strong password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-requirements">
+                            <small>Password must be at least 8 characters long</small>
+                        </div>
+                        <span class="error-message" id="signup-password-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm-password">
+                            <i class="fas fa-lock"></i>
+                            Confirm Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-confirm-password" 
+                                name="confirmPassword" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-confirm-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="signup-confirm-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="signup-submit">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Already have an account? 
+                        <button type="button" class="switch-btn" id="show-login">
+                            Login here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="my-papers.js"></script>
+    <script src="enhanced-interactions.js"></script>
+</body>
+</html>

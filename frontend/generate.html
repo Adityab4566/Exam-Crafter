@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Question Papers - Exam Crafter</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Exam Crafter</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="generate.html" class="nav-link active">Generate Question Papers</a>
+                <a href="my-papers.html" class="nav-link">My Question Papers</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </div>
+            
+            <div class="nav-auth">
+                <button class="auth-btn" id="auth-btn">
+                    <i class="fas fa-user"></i>
+                    Login / Signup
+                </button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Generate Section -->
+    <main class="generate-section">
+        <div class="container">
+            <div class="generate-header">
+                <h1 class="page-title">
+                    <i class="fas fa-magic"></i>
+                    Generate Question Papers
+                </h1>
+                <p class="page-description">
+                    Create customized question papers using AI-powered generation. Choose your preferred input method and let us craft the perfect exam for you.
+                </p>
+            </div>
+
+            <div class="generate-container">
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="topic">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Generate with Topic</span>
+                    </button>
+                    <button class="tab-btn" data-tab="pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Generate with PDF</span>
+                    </button>
+                    <button class="tab-btn" data-tab="paragraph">
+                        <i class="fas fa-paragraph"></i>
+                        <span>Generate with Paragraph</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content-container">
+                    <!-- Topic Tab -->
+                    <div class="tab-content active" id="topic-tab">
+                        <div class="input-section">
+                            <h3><i class="fas fa-lightbulb"></i> Enter Your Topic</h3>
+                            <div class="form-group">
+                                <label for="topic-input">Topic or Subject</label>
+                                <input 
+                                    type="text" 
+                                    id="topic-input" 
+                                    placeholder="e.g., Photosynthesis, World War II, Machine Learning"
+                                    class="topic-input"
+                                >
+                                <small class="help-text">Enter any topic you want to create questions about</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PDF Tab -->
+                    <div class="tab-content" id="pdf-tab">
+                        <div class="input-section">
+                            <h3><i class="fas fa-file-pdf"></i> Upload PDF Document</h3>
+                            <div class="form-group">
+                                <label for="pdf-input">PDF File</label>
+                                <div class="file-upload-container">
+                                    <input type="file" id="pdf-input" accept=".pdf" class="file-input">
+                                    <label for="pdf-input" class="file-upload-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Click to upload PDF or drag and drop</span>
+                                        <small>Supported format: PDF (Max 10MB)</small>
+                                    </label>
+                                    <div class="file-info" id="file-info" style="display: none;">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span class="file-name"></span>
+                                        <button type="button" class="remove-file" id="remove-file">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <small class="help-text">Upload a PDF document to generate questions based on its content</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paragraph Tab -->
+                    <div class="tab-content" id="paragraph-tab">
+                        <div class="input-section">
+                            <h3><i class="fas fa-paragraph"></i> Enter Your Content</h3>
+                            <div class="form-group">
+                                <label for="paragraph-input">Content or Paragraph</label>
+                                <textarea 
+                                    id="paragraph-input" 
+                                    placeholder="Paste your content here... This can be a paragraph, article excerpt, or any text you want to create questions from."
+                                    class="paragraph-input"
+                                    rows="6"
+                                ></textarea>
+                                <small class="help-text">Paste any text content to generate questions from it</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Settings -->
+                <div class="settings-section">
+                    <h3><i class="fas fa-cog"></i> Question Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label for="question-type">Question Type</label>
+                            <select id="question-type" class="setting-select">
+                                <option value="mcq">Multiple Choice Questions (MCQ)</option>
+                                <option value="descriptive">Descriptive Questions</option>
+                                <option value="mixed">Mixed (MCQ + Descriptive)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label for="difficulty-level">Difficulty Level</label>
+                            <select id="difficulty-level" class="setting-select">
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                                <option value="mixed">Mixed Levels</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label for="question-count">Number of Questions</label>
+                            <select id="question-count" class="setting-select">
+                                <option value="5">5 Questions</option>
+                                <option value="10" selected>10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                                <option value="25">25 Questions</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="generate-action">
+                    <button class="generate-btn" id="generate-questions-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate Questions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2><i class="fas fa-file-alt"></i> Generated Questions</h2>
+                    <div class="results-actions">
+                        <button class="action-btn secondary" id="regenerate-btn">
+                            <i class="fas fa-redo"></i>
+                            Regenerate
+                        </button>
+                        <button class="action-btn primary" id="download-pdf-btn">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="questions-container" id="questions-container">
+                    <!-- Generated questions will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login/Signup Modals (same as index.html) -->
+    <div class="modal-overlay" id="modal-overlay">
+        <!-- Login Modal -->
+        <div class="modal" id="login-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login to Exam Crafter</h2>
+                    <button class="modal-close" id="login-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="login-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="login-password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="login-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="login-submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Don't have an account? 
+                        <button type="button" class="switch-btn" id="show-signup">
+                            Sign up here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Modal -->
+        <div class="modal" id="signup-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-user-plus"></i> Join Exam Crafter</h2>
+                    <button class="modal-close" id="signup-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="signup-name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="signup-name-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="signup-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                        >
+                        <span class="error-message" id="signup-email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-password" 
+                                name="password" 
+                                placeholder="Create a strong password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-requirements">
+                            <small>Password must be at least 8 characters long</small>
+                        </div>
+                        <span class="error-message" id="signup-password-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm-password">
+                            <i class="fas fa-lock"></i>
+                            Confirm Password
+                        </label>
+                        <div class="password-input">
+                            <input 
+                                type="password" 
+                                id="signup-confirm-password" 
+                                name="confirmPassword" 
+                                placeholder="Confirm your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="signup-confirm-password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="signup-confirm-password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="signup-submit">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-switch">
+                    <p>Already have an account? 
+                        <button type="button" class="switch-btn" id="show-login">
+                            Login here
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-service.js"></script>
+    <script src="config.js"></script>
+    <script src="openrouter-api.js"></script>
+    <script src="pdf-processor.js"></script>
+    <script src="script.js"></script>
+    <script src="generate.js"></script>
+    <script src="enhanced-interactions.js"></script>
+</body>
+</html>
