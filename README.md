@@ -21,36 +21,49 @@ AI-powered exam question paper generator with OpenRouter API integration.
 
 ### Installation
 
-1. Clone or download the project
-2. Navigate to the project directory:
+1. Clone the repository:
    ```bash
-   cd "c:\Users\addit\OneDrive\Desktop\Exam Crafter"
+   git clone <your-repo-url>
+   cd exam-crafter
    ```
 
-3. Install dependencies:
+2. Install dependencies for both frontend and backend:
    ```bash
-   npm install
+   npm run install:all
    ```
 
-4. Configure your OpenRouter API key in the `.env` file:
+3. Set up environment variables:
+   - Create a `.env` file in the `backend/` directory
+   - Add your OpenRouter API key and other configurations:
+
    ```
    OPENROUTER_API_KEY=your_openrouter_api_key_here
    OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
    OPENROUTER_MODEL=anthropic/claude-3-sonnet-20240229
+   JWT_SECRET=your-super-secret-jwt-key-change-in-production
+   PORT=3000
    ```
 
-### Development Server
+4. Start the development servers:
+   ```bash
+   npm run dev
+   ```
 
-Run the development server:
+### Running the Application
+
+There are two ways to run the application:
+
+**Option 1: Full Development Mode (Recommended)**
 ```bash
 npm run dev
 ```
+This runs both frontend (Vite) and backend servers concurrently.
 
-This will start Vite development server at `http://localhost:8000` with:
-- Hot module replacement
-- Fast refresh
-- Automatic browser opening
-- Real-time error overlay
+**Option 2: Separate Servers**
+- Frontend only: `npm run frontend:dev`
+- Backend only: `npm run backend:dev`
+
+The application will be available at `http://localhost:8000`.
 
 ### Available Scripts
 
@@ -114,12 +127,22 @@ Exam Crafter/
 
 ## Environment Variables
 
-The application supports the following environment variables:
+The application supports the following environment variables in the backend `.env` file:
 
-- `OPENROUTER_API_KEY` - Your OpenRouter API key
+- `JWT_SECRET` - Secret key for JWT token generation (required)
+- `PORT` - Port for the backend server (default: 3000)
+- `OPENROUTER_API_KEY` - Your OpenRouter API key (for backend processing)
 - `OPENROUTER_BASE_URL` - API base URL (default: https://openrouter.ai/api/v1)
 - `OPENROUTER_MODEL` - AI model to use (default: anthropic/claude-3-sonnet-20240229)
-- `DEBUG_MODE` - Enable debug logging (default: false)
+
+For the frontend, create a `.env` file in the `frontend/` directory with variables prefixed with `VITE_`:
+
+- `VITE_OPENROUTER_API_KEY` - Your OpenRouter API key
+- `VITE_OPENROUTER_BASE_URL` - API base URL
+- `VITE_OPENROUTER_MODEL` - AI model to use
+- `VITE_DEBUG_MODE` - Enable debug logging (true/false)
+
+⚠️ **Important Security Note:** Never commit actual API keys to version control. The .gitignore file will exclude .env files from being committed.
 
 ## Production Build
 
